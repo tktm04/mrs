@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title th:text="|${#temporals.format(date, 'yyyy/MM/dd')} の会議室|">会議室予約システム</title>
+  </head>
+  <body>
+    <h3>会議室一覧</h3>
+    <a th:href="@{'/rooms/' + ${date.minusDays(1)}}">前日</a>
+    <span th:text="${#temporals.format(date, 'yyyy/MM/dd')} + 'の会議室'"></span>
+    <a th:href="@{'/rooms/' + ${date.plusDays(1)}}">翌日</a>
+
+    <ul>
+      <li th:each="room: ${rooms}">
+        <a
+          th:href="@{/reservations/{date}/{roomId}(date=${date}, roomId=${room.meetingRoom.roomId})}"
+          th:text="${room.meetingRoom.roomName}"
+        ></a>
+      </li>
+    </ul>
+    <form th:action="@{/logout}" method="post">
+      <input type="submit" value="ログアウト" />
+    </form>
+  </body>
+</html>
